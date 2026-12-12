@@ -1,0 +1,18 @@
+{
+  "adapter": "drupal",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "headline",
+          "expect": "templates/node--article.html.twig"
+        },
+        {
+          "id": "body",
+          "expect": "templates/node--article.html.twig"
+        }
+      ]
+    }
+  ]
+}

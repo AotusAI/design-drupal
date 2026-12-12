@@ -1,0 +1,102 @@
+{
+  "id": "drupal",
+  "name": "Drupal",
+  "version": "1.0.0",
+  "tier": 1,
+  "beats": [
+    "symfony-twig",
+    "html-tailwind"
+  ],
+  "description": "Drupal 10 and 11 themes: Twig, Single Directory Components and libraries.",
+  "detect": {
+    "files": [
+      "core/lib/Drupal.php",
+      "web/core/lib/Drupal.php",
+      "**/*.info.yml"
+    ],
+    "composer": [
+      "drupal/core",
+      "drupal/core-recommended"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "ddev start",
+    "url": "http://localhost",
+    "timeoutSec": 240,
+    "alternatives": [
+      {
+        "when": ".lando.yml",
+        "command": "lando start"
+      },
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "twig-debug"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "web/themes/custom/*/components/**/*.component.yml",
+      "themes/custom/*/components/**/*.component.yml",
+      "web/themes/custom/*/templates/**/*.html.twig"
+    ],
+    "exclude": [],
+    "kind": "drupal-sdc"
+  },
+  "styling": [
+    {
+      "glob": "*.twig",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.scss",
+      "kind": "scss"
+    }
+  ],
+  "tokenSinks": [],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "**/*.html.twig"
+    ],
+    "forbidden": [
+      "twig_debug: true"
+    ]
+  },
+  "readOnly": [
+    {
+      "glob": "{web/,}core/**",
+      "message": "Drupal core is never edited; override in the theme."
+    },
+    {
+      "glob": "{web/,}modules/contrib/**",
+      "message": "Contributed modules are never edited; override in the theme."
+    }
+  ],
+  "promote": {
+    "routeFile": "templates/page--{route}.html.twig",
+    "indexFile": "templates/page--front.html.twig",
+    "componentFile": "components/{kebab}/{kebab}.twig",
+    "assetDir": "images/",
+    "assetUrl": "/{theme}/images/",
+    "fontDir": "fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "css/fonts.css",
+    "motion": "css",
+    "rules": "Paths are relative to the active theme folder. New components are Single Directory Components ({kebab}.twig plus {kebab}.component.yml and optional {kebab}.css), used with {% include \"theme:kebab\" %}. Add new CSS to the theme library. Never edit core or contrib."
+  },
+  "editRulesFile": "skills/drupal-design/SKILL.md"
+}
