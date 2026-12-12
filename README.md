@@ -6,7 +6,7 @@ The Drupal design adapter as a plugin. It is the same adapter that ships built i
 
 - `adapter/drupal.json`: detection rules, the dev server, click-to-source mappings, styling and token sinks, promote targets and the production strip check.
 - `skills/drupal-design/SKILL.md`: the stack's edit rules, given to the agent for Design Mode edits.
-- `fixtures/drupal/`: the fixture `aotus plugin test` checks the adapter against.
+- `fixtures/drupal/fixture.json`: the fixture `aotus plugin test` checks the adapter against, with its project, rendered pages and production output inlined as text maps (the package carries no stack source files).
 
 ## Helpers
 

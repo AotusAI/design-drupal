@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "acme.info.yml": "name: Acme\ntype: theme\ncore_version_requirement: ^11\n",
+    "components/card/card.twig": "<div class=\"card\">{{ content }}</div>\n",
+    "composer.json": "{\n  \"require\": {\n    \"drupal/core-recommended\": \"^11\"\n  }\n}\n",
+    "templates/node--article.html.twig": "<article>\n  <h2>{{ label }}</h2>\n</article>\n",
+    "templates/page.html.twig": "<main>\n  {{ page.content }}\n</main>\n"
+  },
+  "production": {
+    "templates/page.html.twig": "<main>\n  {{ page.content }}\n</main>\n"
+  },
+  "rendered": {
+    "index.html": "<!-- THEME DEBUG -->\n<!-- BEGIN OUTPUT from 'templates/page.html.twig' -->\n<main><!-- BEGIN OUTPUT from 'templates/node--article.html.twig' -->\n<article><h2 id=\"headline\">Hello</h2></article><p id=\"body\">Page body</p></main>\n"
+  }
 }
